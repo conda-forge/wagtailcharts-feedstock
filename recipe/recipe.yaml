@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtailcharts
+  version: "0.7"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtailcharts/wagtailcharts-${{ version }}.tar.gz
+  sha256: 15fa93497785e968828bebe4d09d514315335d94ad5ba8e13b29ce351f141367
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - wagtail >=7.0
+
+tests:
+  - python:
+      imports:
+        - wagtailcharts
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Chart.js charts for Wagtail
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://github.com/overcastsoftware/wagtailcharts/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
